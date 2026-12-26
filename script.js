@@ -71,7 +71,7 @@ const player = $('player'); let current = 0;
 function load(i){
   current = (i+SONGS.length) % SONGS.length;
   const s = SONGS[current];
-  player.src = s.file; $('cover').src = s.cover; $('title').textContent = s.title;
+  player.src = s.file; $('cover').src = $('sleeve').src = s.cover; $('title').textContent = s.title;
   [...$('songs').children].forEach((b,n) => b.classList.toggle('on', n===current));
 }
 const start = i => { load(i); player.play().catch(()=>{}); };
@@ -82,7 +82,6 @@ $('prev').onclick = () => start(current-1);
 $('next').onclick = () => start(current+1);
 player.onended = () => start(current+1);
 const state = () => {
-  $('music').classList.toggle('playing', !player.paused);
   $('play').textContent = player.paused ? '▶︎' : '❚❚';
   $('play').ariaLabel = player.paused ? 'Play' : 'Pause';
 };
@@ -109,3 +108,25 @@ setInterval(() => {
   const s = Math.max(0, Math.floor((Date.now() - new Date(START+'T00:00'))/1000));
   $('clock').textContent = `${s/86400|0} days ${s/3600%24|0} hours ${s/60%60|0} minutes ${s%60} seconds`;
 }, 1000);
+
+// Record turns with the song; drag it to wind (one full turn = 10 seconds)
+const disc = $('disc'); let drag = null;
+const angle = e => { const r = disc.getBoundingClientRect(); return Math.atan2(e.clientY-r.top-r.height/2, e.clientX-r.left-r.width/2)*180/Math.PI; };
+disc.onpointerdown = e => { disc.setPointerCapture(e.pointerId); drag = {last:angle(e), moved:0, time:player.currentTime}; };
+disc.onpointermove = e => {
+  if (!drag) return;
+  const a = angle(e), d = ((a-drag.last+540)%360)-180;
+  drag.last = a; drag.moved += Math.abs(d);
+  drag.time = Math.min(player.duration || 0, Math.max(0, drag.time + d/36));
+  if (drag.moved > 6) player.currentTime = drag.time;
+};
+disc.onpointerup = () => { if (drag && drag.moved <= 6) $('play').click(); drag = null; };
+disc.onpointercancel = () => drag = null;
+(function spin(){
+  const t = player.currentTime;
+  // while dragging, 36 degrees per second follows the finger; while playing, 200 is 33 rpm
+  disc.style.rotate = (drag ? drag.time*36 : t*200) % 360 + 'deg';
+  const done = t/player.duration || 0;
+  document.querySelector('.arm').style.rotate = (player.paused && !t ? -6 : 18 + done*20) + 'deg';
+  requestAnimationFrame(spin);
+})();

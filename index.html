@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Happy Birthday, Gargee</title>
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <div id="booth" aria-hidden="true"></div>
@@ -24,7 +24,9 @@
   </section>
   <section id="music">
     <h2>Birthday music</h2>
-    <div class="deck"><div id="disc"><img id="cover" alt="Song cover"></div><div class="arm"></div></div>
+    <img id="sleeve" alt="Album cover">
+    <div class="deck"><div id="disc"><img id="cover" alt="" draggable="false"></div><div class="arm"></div></div>
+    <p class="hint">Tap the record to play or pause. Spin it to wind the song.</p>
     <h3 id="title"></h3>
     <input id="seek" type="range" min="0" max="100" value="0" aria-label="Song position">
     <div class="controls">
@@ -36,6 +38,6 @@
   </section>
 </main>
 <audio id="player"></audio>
-<script src="script.js?v=2"></script>
+<script src="script.js?v=3"></script>
 </body>
 </html>
