@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100d19">
+<title>For Gargee — Happy Birthday</title>
+<style>
+:root{--bg:#100d19;--pink:#f3b8cb;--rose:#d985a8;--gold:#e8d4a4;--muted:#c9b9c7}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;overflow-x:hidden;background:radial-gradient(ellipse at 50% 72%,#38213b 0%,#1b1427 38%,#100d19 76%);color:#fff;font-family:Georgia,"Times New Roman",serif}
+#stars,.glow{position:fixed;inset:0;pointer-events:none}
+#stars{z-index:0}
+.glow:before,.glow:after{content:"";position:absolute;width:34rem;height:34rem;border-radius:50%;filter:blur(100px);opacity:.12}
+.glow:before{background:#d65c91;top:10%;left:-18rem}.glow:after{background:#8067c9;right:-18rem;bottom:0}
+main{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;align-items:center;text-align:center;padding:52px 20px 34px}
+.eyebrow{font:600 11px/1.5 system-ui,sans-serif;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);opacity:.9}
+h1{font-size:clamp(44px,9vw,82px);font-weight:400;letter-spacing:.015em;margin:13px 0 4px;color:#f8dce6;text-shadow:0 0 34px #d985a855}
+.subtitle{font-size:clamp(15px,2.5vw,19px);color:var(--muted);font-style:italic;margin:8px 0 0}
+.scene{width:min(760px,100%);height:clamp(320px,49vw,440px);position:relative;margin:16px auto 0;isolation:isolate;overflow:hidden}
+.moon{position:absolute;right:13%;top:9%;width:65px;height:65px;border-radius:50%;background:#f8e8d0;box-shadow:0 0 28px #f8e8d077,0 0 80px #f8e8d033}
+.haze{position:absolute;border-radius:50%;filter:blur(35px);pointer-events:none;mix-blend-mode:screen}
+.haze-one{width:58%;height:35%;left:8%;bottom:9%;background:#c35c9850;animation:mist 9s ease-in-out infinite alternate}
+.haze-two{width:52%;height:30%;right:4%;bottom:14%;background:#8b6bc34a;animation:mist 12s ease-in-out infinite alternate-reverse}
+@keyframes mist{from{transform:translate3d(-12px,8px,0) scale(.9);opacity:.45}to{transform:translate3d(18px,-12px,0) scale(1.18);opacity:.9}}
+.flower-field{position:absolute;inset:0 0 5%;filter:drop-shadow(0 0 13px #ef9fc955)}
+.flower{position:absolute;width:74px;height:74px;bottom:16%;left:50%;transform-origin:50% 100%;animation:flower-sway 4.5s ease-in-out infinite alternate;filter:drop-shadow(0 0 7px #f6b4d488)}
+.flower i{position:absolute;left:50%;top:4%;width:22px;height:35px;margin-left:-11px;border-radius:60% 60% 48% 48%;background:radial-gradient(ellipse at 50% 80%,#fff0f3 0%,#f6bfd2 48%,#ce78a4 100%);transform-origin:50% 100%;filter:blur(.25px)}
+.flower i:nth-child(1){transform:rotate(0deg) translateY(-8px)}
+.flower i:nth-child(2){transform:rotate(72deg) translateY(-8px)}
+.flower i:nth-child(3){transform:rotate(144deg) translateY(-8px)}
+.flower i:nth-child(4){transform:rotate(216deg) translateY(-8px)}
+.flower i:nth-child(5){transform:rotate(288deg) translateY(-8px)}
+.flower b{position:absolute;left:50%;top:37%;width:17px;height:17px;margin:-8px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3bd,#e8b65e 70%);box-shadow:0 0 15px #f5d68b}
+.flower span{position:absolute;width:3px;height:130px;left:50%;top:52px;background:linear-gradient(#8bba91,#436c65);transform:translateX(-50%);border-radius:9px;z-index:-1}
+.f1{left:12%;bottom:12%;transform:scale(.72);animation-delay:-2s}
+.f2{left:27%;bottom:18%;transform:scale(1.05);animation-delay:-.8s}
+.f3{left:43%;bottom:11%;transform:scale(.82);animation-delay:-3s}
+.f4{left:59%;bottom:19%;transform:scale(1.15);animation-delay:-1.5s}
+.f5{left:76%;bottom:13%;transform:scale(.88);animation-delay:-2.6s}
+.f6{left:4%;bottom:2%;transform:scale(.55);filter:blur(1.2px);animation-delay:-1s}
+.f7{left:86%;bottom:3%;transform:scale(.63);filter:blur(1.5px);animation-delay:-3.2s}
+@keyframes flower-sway{from{rotate:-7deg}to{rotate:8deg}}
+.petal{position:absolute;width:12px;height:19px;border-radius:80% 15% 80% 15%;background:linear-gradient(135deg,#ffe4ec,#d77ba5);opacity:.8;filter:blur(.45px);box-shadow:0 0 12px #f4a9c766;animation:petal-drift 8s linear infinite}
+.p1{left:14%;top:12%;animation-delay:-1s}.p2{left:34%;top:25%;animation-delay:-5s;transform:scale(.7)}
+.p3{left:66%;top:10%;animation-delay:-3s}.p4{left:82%;top:38%;animation-delay:-6s;transform:scale(.8)}
+.p5{left:48%;top:5%;animation-delay:-7s;filter:blur(1.5px)}.p6{left:24%;top:48%;animation-delay:-4s;transform:scale(.65)}
+@keyframes petal-drift{0%{translate:0 -25px;rotate:0deg;opacity:0}15%{opacity:.85}55%{translate:35px 125px;rotate:190deg;filter:blur(1.4px)}100%{translate:-18px 300px;rotate:390deg;opacity:0;filter:blur(3px)}}
+.ground{position:absolute;bottom:9%;left:8%;right:8%;height:2px;background:linear-gradient(90deg,transparent,#dca6b8aa,transparent);box-shadow:0 0 22px #e4a9c955;filter:blur(1px)}
+.firefly{position:absolute;width:4px;height:4px;border-radius:50%;background:#ffe8b8;box-shadow:0 0 12px 3px #f6d99a;animation:float 5s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(12px);opacity:.25}50%{transform:translateY(-28px);opacity:1}}
+.message{max-width:610px;margin:0 auto;color:#e9dce5;font-size:clamp(16px,2.6vw,20px);line-height:1.8;min-height:94px;padding:0 12px}
+.message .line{display:block;opacity:0;transform:translateY(8px);animation:appear .9s ease forwards}
+.message .line:nth-child(2){animation-delay:.7s}.message .line:nth-child(3){animation-delay:1.4s}
+@keyframes appear{to{opacity:1;transform:translateY(0)}}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:24px 0 10px}
+button{font:600 12px system-ui,sans-serif;letter-spacing:.08em;border:1px solid #e7b7c77a;border-radius:999px;padding:13px 21px;color:#f8e9ef;background:#ffffff0a;cursor:pointer;transition:.25s;backdrop-filter:blur(8px)}
+button:hover{background:#e8a8c526;border-color:#f3c5d5;transform:translateY(-2px)}
+button.primary{background:linear-gradient(120deg,#b85d83,#875b91);border:0;box-shadow:0 8px 28px #9a5b8344}
+.note{max-width:570px;margin:24px auto 0;padding:22px 25px;border:1px solid #e6b7c52c;border-radius:18px;background:#ffffff08;backdrop-filter:blur(10px);display:none;animation:appear .7s ease forwards}
+.note.open{display:block}
+.note p{margin:0;color:#e9dce5;font-size:17px;line-height:1.85;font-style:italic}
+.signature{margin-top:16px;color:var(--gold);font-size:14px;letter-spacing:.08em}
+.footer{margin-top:auto;padding-top:34px;color:#a998a9;font:11px system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.heart{color:#e9a7bd}
+@media(max-width:520px){main{padding-top:42px}.scene{height:320px}.moon{width:48px;height:48px}.flower{scale:.82}.f1{left:5%}.f2{left:21%}.f3{left:39%}.f4{left:57%}.f5{left:75%}.f6{left:0}.f7{left:85%}.note{padding:19px}.footer{font-size:9px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas><div class="glow"></div>
+<main>
+  <div class="eyebrow">A little something, just for you</div>
+  <h1>Happy Birthday,<br>Gargee</h1>
+  <p class="subtitle">May your day be as lovely as your presence.</p>
+
+  <div class="scene" aria-label="A dreamy field of moving flowers beneath a moonlit sky">
+    <div class="moon"></div>
+    <div class="haze haze-one"></div><div class="haze haze-two"></div>
+    <span class="firefly" style="left:12%;top:38%;animation-delay:-1s"></span>
+    <span class="firefly" style="left:76%;top:54%;animation-delay:-3s"></span>
+    <span class="firefly" style="left:31%;top:67%;animation-delay:-2s"></span>
+    <span class="firefly" style="left:85%;top:27%;animation-delay:-4s"></span>
+    <span class="firefly" style="left:58%;top:34%;animation-delay:-2.5s"></span>
+    <div class="flower-field" aria-hidden="true">
+      <div class="flower f1"><i></i><i></i><i></i><i></i><i></i><b></b><span></span></div>
+      <div class="flower f2"><i></i><i></i><i></i><i></i><i></i><b></b><span></span></div>
+      <div class="flower f3"><i></i><i></i><i></i><i></i><i></i><b></b><span></span></div>
+      <div class="flower f4"><i></i><i></i><i></i><i></i><i></i><b></b><span></span></div>
+      <div class="flower f5"><i></i><i></i><i></i><i></i><i></i><b></b><span></span></div>
+      <div class="flower f6"><i></i><i></i><i></i><i></i><i></i><b></b><span></span></div>
+      <div class="flower f7"><i></i><i></i><i></i><i></i><i></i><b></b><span></span></div>
+    </div>
+    <div class="petal p1"></div><div class="petal p2"></div><div class="petal p3"></div>
+    <div class="petal p4"></div><div class="petal p5"></div><div class="petal p6"></div>
+    <div class="ground"></div>
+  </div>
+
+  <div class="message" aria-live="polite">
+    <span class="line">Wishing you a year filled with quiet happiness,</span>
+    <span class="line">beautiful little surprises, and dreams that come true.</span>
+    <span class="line">Keep smiling, and keep being wonderfully you. <span class="heart">♡</span></span>
+  </div>
+
+  <div class="actions">
+    <button class="primary" id="wishBtn">A little birthday note ✨</button>
+    <button id="soundBtn" aria-pressed="false">♪ Gentle music: off</button>
+  </div>
+
+  <section class="note" id="note" aria-hidden="true">
+    <p>Some people make the world feel a little brighter simply by being in it. I hope today reminds you how appreciated you are. May the year ahead be kind to you, bring you reasons to laugh, and leave you with memories worth keeping.</p>
+    <div class="signature">With warm wishes <span class="heart">♡</span></div>
+  </section>
+  <div class="footer">Made with care · Just for Gargee</div>
+</main>
+<script>
+(function(){
+  const canvas=document.getElementById('stars'),ctx=canvas.getContext('2d');
+  let w,h,stars=[];
+  function resize(){w=canvas.width=innerWidth*devicePixelRatio;h=canvas.height=innerHeight*devicePixelRatio;canvas.style.width=innerWidth+'px';canvas.style.height=innerHeight+'px';stars=Array.from({length:Math.min(150,Math.floor(innerWidth/7))},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.5+.25,a:Math.random()*.65+.15,s:Math.random()*.008+.002}));}
+  function draw(){ctx.clearRect(0,0,w,h);for(const p of stars){p.a+=p.s;if(p.a>.85||p.a<.12)p.s*=-1;ctx.beginPath();ctx.arc(p.x,p.y,p.r*devicePixelRatio,0,Math.PI*2);ctx.fillStyle='rgba(255,230,240,'+p.a+')';ctx.fill();}requestAnimationFrame(draw);}
+  addEventListener('resize',resize);resize();draw();
+
+  const note=document.getElementById('note'),wish=document.getElementById('wishBtn');
+  wish.addEventListener('click',()=>{const open=note.classList.toggle('open');note.setAttribute('aria-hidden',String(!open));wish.textContent=open?'Close the note':'A little birthday note ✨';if(open)note.scrollIntoView({behavior:'smooth',block:'nearest'});});
+
+  // A soft, original three-note ambient motif. Audio starts only after the visitor taps the sound button.
+  let audioCtx=null,oscillators=[],timer=null,playing=false,step=0;
+  const notes=[261.63,329.63,392.00,329.63,293.66,349.23,440.00,349.23];
+  function tone(freq,when,duration){const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type='sine';osc.frequency.value=freq;gain.gain.setValueAtTime(0,when);gain.gain.linearRampToValueAtTime(.035,when+.18);gain.gain.exponentialRampToValueAtTime(.001,when+duration);osc.connect(gain);gain.connect(audioCtx.destination);osc.start(when);osc.stop(when+duration+.03);}
+  function schedule(){if(!playing)return;const now=audioCtx.currentTime;tone(notes[step%notes.length],now,1.15);if(step%4===0)tone(notes[(step+2)%notes.length]/2,now,1.6);step++;timer=setTimeout(schedule,850);}
+  const sound=document.getElementById('soundBtn');
+  sound.addEventListener('click',async()=>{if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')await audioCtx.resume();playing=!playing;sound.setAttribute('aria-pressed',String(playing));sound.textContent=playing?'♪ Gentle music: on':'♪ Gentle music: off';if(playing)schedule();else clearTimeout(timer);});
+})();
+</script>
+</body>
+</html>
