@@ -1,0 +1,23 @@
+:root{--night:#14193a;--pink:#f3b8cb;--gold:#e8d4a4;--paper:#fff8ee}
+*{box-sizing:border-box}
+body{margin:0;background:var(--night);color:var(--paper);font-family:Georgia,serif;text-align:center;overflow-x:hidden}
+main{position:relative;z-index:1;max-width:760px;margin:auto;padding:40px 16px}
+section{margin-bottom:64px;text-shadow:0 1px 8px var(--night)}
+h1{font-weight:400;font-size:clamp(42px,10vw,80px);color:var(--pink);margin:0}
+canvas{display:block;width:100%}
+#tree{height:420px;cursor:pointer}
+#field{height:440px;border-radius:200px 200px 12px 12px;background:var(--night)}
+#lines{min-height:250px;font-size:19px;line-height:1.9}
+#lines div{animation:in .8s both}
+#clock{color:var(--gold)}
+button{font:16px Georgia,serif;margin:20px;padding:12px 24px;border-radius:30px;border:1px solid var(--pink);background:#6d3f68;color:var(--paper);cursor:pointer}
+audio{width:100%}
+#songs{list-style:none;padding:0}
+#songs button{width:100%;margin:5px 0;background:#ffffff12}
+#songs button.on{background:#a8557c}
+#booth{position:fixed;inset:0;pointer-events:none}
+.photo{position:absolute;width:clamp(100px,18vw,190px);padding:8px 8px 28px;background:var(--paper);opacity:0;animation:polaroid 15s infinite}
+.photo img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover}
+@keyframes polaroid{0%,100%{opacity:0;translate:0 30px}15%,70%{opacity:.6;translate:0 0}85%{opacity:0;translate:0 -20px}}
+@keyframes in{from{opacity:0;translate:0 8px}}
+@media(prefers-reduced-motion:reduce){.photo{animation:none;opacity:.35}#lines div{animation:none}}
