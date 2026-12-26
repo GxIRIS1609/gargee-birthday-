@@ -164,3 +164,32 @@ $('booth').removeAttribute('aria-hidden');
     roam(b);
   }
 }
+
+;{
+  $('note').append($('booth'));
+
+  const wrap = document.createElement('div');
+  wrap.className = 'treewrap';
+  wrap.style.width = c.offsetWidth + 'px';
+  c.before(wrap);
+  wrap.append(c);
+
+  [['🌷',0,58],['🌸',9,73],['🌼',0,87],['🌺',0,58],['🌷',9,73],['🌸',0,87]].forEach(([face,x,y],i) => {
+    const f = add(wrap,'button','side');
+    f.textContent = face;
+    f.ariaLabel = 'Flower';
+    f.style[i<3 ? 'left' : 'right'] = x+'%';
+    f.style.top = y+'%';
+    f.style.animationDelay = -i*.6+'s';
+    f.onclick = () => {
+      f.animate([{scale:1},{scale:1.8},{scale:1}], {duration:600});
+      const r = f.getBoundingClientRect();
+      for (let n=0;n<10;n++){
+        const p = add(document.body,'span');
+        p.textContent = n%2 ? '💗' : face;
+        p.style.cssText = `position:fixed;left:${r.left}px;top:${r.top}px;pointer-events:none;z-index:60`;
+        p.animate([{transform:'none',opacity:1},{transform:`translate(${rnd(-110,110)}px,${rnd(-140,100)}px) rotate(${rnd(-180,180)}deg)`,opacity:0}], {duration:rnd(900,1600),easing:'ease-out',fill:'forwards'}).onfinish = () => p.remove();
+      }
+    };
+  });
+}

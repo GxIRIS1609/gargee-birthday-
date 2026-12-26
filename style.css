@@ -70,3 +70,11 @@ h1 span+span{font-size:clamp(84px,22vw,180px)}
 .bfly{font-size:22px}
 .bfly i{display:block;font-style:normal;animation:flap .35s ease-in-out infinite alternate}
 @keyframes flap{to{transform:scaleX(.35)}}
+
+/* photos inside the note */
+#note #booth{margin:16px 0!important;width:100%}
+
+/* flowers beside the tree */
+.treewrap{position:relative;margin:0 auto;max-width:100%}
+.side{position:absolute;padding:4px;border:0;background:none;font-size:34px;cursor:pointer;z-index:5;animation:sway 3s ease-in-out infinite alternate}
+@keyframes sway{from{rotate:-10deg}to{rotate:10deg}}
