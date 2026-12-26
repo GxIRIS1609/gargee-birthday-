@@ -24,8 +24,11 @@ h1{font-size:clamp(44px,9vw,82px);font-weight:400;letter-spacing:.015em;margin:1
 .haze-one{width:58%;height:35%;left:8%;bottom:9%;background:#c35c9850;animation:mist 9s ease-in-out infinite alternate}
 .haze-two{width:52%;height:30%;right:4%;bottom:14%;background:#8b6bc34a;animation:mist 12s ease-in-out infinite alternate-reverse}
 @keyframes mist{from{transform:translate3d(-12px,8px,0) scale(.9);opacity:.45}to{transform:translate3d(18px,-12px,0) scale(1.18);opacity:.9}}
-.flower-field{position:absolute;inset:0 0 5%;filter:drop-shadow(0 0 13px #ef9fc955)}
-.flower{position:absolute;width:74px;height:74px;bottom:16%;left:50%;transform-origin:50% 100%;animation:flower-sway 4.5s ease-in-out infinite alternate;filter:drop-shadow(0 0 7px #f6b4d488)}
+.flower-field{position:absolute;left:50%;bottom:4%;width:min(520px,78vw);height:80%;transform:translateX(-50%);filter:drop-shadow(0 12px 18px #09061088)}
+.bouquet-wrap{position:absolute;inset:0}
+.bouquet-wrap:before{content:"";position:absolute;left:50%;bottom:5%;width:205px;height:155px;transform:translateX(-50%);border-radius:46% 46% 18% 18%;clip-path:polygon(12% 0,88% 0,72% 100%,28% 100%);background:linear-gradient(135deg,#f1d5bc,#b98c79 48%,#dfbfa3);border:1px solid #fff1dc99;box-shadow:inset 16px 0 20px #fff7e438,0 16px 28px #08040e55}
+.bouquet-wrap:after{content:"";position:absolute;left:50%;bottom:14%;width:92px;height:28px;transform:translateX(-50%) rotate(-2deg);border-radius:50%;background:linear-gradient(90deg,#9e6f76,#d79aa8,#9e6f76);box-shadow:0 8px 15px #08040e55;z-index:5}
+.flower{position:absolute;width:74px;height:74px;transform-origin:50% 100%;animation:flower-sway 4.5s ease-in-out infinite alternate;filter:drop-shadow(0 0 7px #f6b4d488);z-index:3}
 .flower i{position:absolute;left:50%;top:4%;width:22px;height:35px;margin-left:-11px;border-radius:60% 60% 48% 48%;background:radial-gradient(ellipse at 50% 80%,#fff0f3 0%,#f6bfd2 48%,#ce78a4 100%);transform-origin:50% 100%;filter:blur(.25px)}
 .flower i:nth-child(1){transform:rotate(0deg) translateY(-8px)}
 .flower i:nth-child(2){transform:rotate(72deg) translateY(-8px)}
@@ -33,14 +36,20 @@ h1{font-size:clamp(44px,9vw,82px);font-weight:400;letter-spacing:.015em;margin:1
 .flower i:nth-child(4){transform:rotate(216deg) translateY(-8px)}
 .flower i:nth-child(5){transform:rotate(288deg) translateY(-8px)}
 .flower b{position:absolute;left:50%;top:37%;width:17px;height:17px;margin:-8px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3bd,#e8b65e 70%);box-shadow:0 0 15px #f5d68b}
-.flower span{position:absolute;width:3px;height:130px;left:50%;top:52px;background:linear-gradient(#8bba91,#436c65);transform:translateX(-50%);border-radius:9px;z-index:-1}
-.f1{left:12%;bottom:12%;transform:scale(.72);animation-delay:-2s}
-.f2{left:27%;bottom:18%;transform:scale(1.05);animation-delay:-.8s}
-.f3{left:43%;bottom:11%;transform:scale(.82);animation-delay:-3s}
-.f4{left:59%;bottom:19%;transform:scale(1.15);animation-delay:-1.5s}
-.f5{left:76%;bottom:13%;transform:scale(.88);animation-delay:-2.6s}
-.f6{left:4%;bottom:2%;transform:scale(.55);filter:blur(1.2px);animation-delay:-1s}
-.f7{left:86%;bottom:3%;transform:scale(.63);filter:blur(1.5px);animation-delay:-3.2s}
+.flower span{position:absolute;width:4px;height:145px;left:50%;top:58px;background:linear-gradient(#91bd8a,#476f62);transform:translateX(-50%) rotate(var(--stem,0deg));transform-origin:50% 0;border-radius:9px;z-index:-2}
+.rose i{background:radial-gradient(ellipse at 50% 80%,#fff3f7 0%,#f4a2bd 48%,#b95f83 100%)}
+.peach i{background:radial-gradient(ellipse at 50% 80%,#fff6df 0%,#ffc98f 48%,#d98c68 100%)}
+.lavender i{background:radial-gradient(ellipse at 50% 80%,#fff0ff 0%,#cbb1ed 48%,#8e74b8 100%)}
+.white i{background:radial-gradient(ellipse at 50% 80%,#fff 0%,#f8ecdf 48%,#d9c5b2 100%)}
+.f1{left:16%;top:35%;scale:.82;--stem:-18deg;animation-delay:-2s}
+.f2{left:28%;top:20%;scale:1.02;--stem:-12deg;animation-delay:-.8s}
+.f3{left:43%;top:12%;scale:1.12;--stem:-4deg;animation-delay:-3s}
+.f4{left:58%;top:21%;scale:1.08;--stem:7deg;animation-delay:-1.5s}
+.f5{left:69%;top:36%;scale:.86;--stem:15deg;animation-delay:-2.6s}
+.f6{left:23%;top:47%;scale:.76;--stem:-8deg;animation-delay:-1s}
+.f7{left:57%;top:45%;scale:.78;--stem:11deg;animation-delay:-3.2s}
+.f8{left:39%;top:35%;scale:.92;--stem:2deg;animation-delay:-2.2s}
+.f9{left:50%;top:51%;scale:.64;--stem:0deg;animation-delay:-1.7s}
 @keyframes flower-sway{from{rotate:-7deg}to{rotate:8deg}}
 .petal{position:absolute;width:12px;height:19px;border-radius:80% 15% 80% 15%;background:linear-gradient(135deg,#ffe4ec,#d77ba5);opacity:.8;filter:blur(.45px);box-shadow:0 0 12px #f4a9c766;animation:petal-drift 8s linear infinite}
 .p1{left:14%;top:12%;animation-delay:-1s}.p2{left:34%;top:25%;animation-delay:-5s;transform:scale(.7)}
@@ -64,7 +73,7 @@ button.primary{background:linear-gradient(120deg,#b85d83,#875b91);border:0;box-s
 .signature{margin-top:16px;color:var(--gold);font-size:14px;letter-spacing:.08em}
 .footer{margin-top:auto;padding-top:34px;color:#a998a9;font:11px system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase}
 .heart{color:#e9a7bd}
-@media(max-width:520px){main{padding-top:42px}.scene{height:320px}.moon{width:48px;height:48px}.flower{scale:.82}.f1{left:5%}.f2{left:21%}.f3{left:39%}.f4{left:57%}.f5{left:75%}.f6{left:0}.f7{left:85%}.note{padding:19px}.footer{font-size:9px}}
+@media(max-width:520px){main{padding-top:42px}.scene{height:320px}.moon{width:48px;height:48px}.flower-field{width:390px;height:78%;transform:translateX(-50%) scale(.78);transform-origin:50% 100%}.note{padding:19px}.footer{font-size:9px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -75,7 +84,7 @@ button.primary{background:linear-gradient(120deg,#b85d83,#875b91);border:0;box-s
   <h1>Happy Birthday,<br>Gargee</h1>
   <p class="subtitle">May your day be as lovely as your presence.</p>
 
-  <div class="scene" aria-label="A dreamy field of moving flowers beneath a moonlit sky">
+  <div class="scene" aria-label="A dreamy bouquet of moving flowers beneath a moonlit sky">
     <div class="moon"></div>
     <div class="haze haze-one"></div><div class="haze haze-two"></div>
     <span class="firefly" style="left:12%;top:38%;animation-delay:-1s"></span>
@@ -84,13 +93,17 @@ button.primary{background:linear-gradient(120deg,#b85d83,#875b91);border:0;box-s
     <span class="firefly" style="left:85%;top:27%;animation-delay:-4s"></span>
     <span class="firefly" style="left:58%;top:34%;animation-delay:-2.5s"></span>
     <div class="flower-field" aria-hidden="true">
-      <div class="flower f1"><i></i><i></i><i></i><i></i><i></i><b></b><span></span></div>
-      <div class="flower f2"><i></i><i></i><i></i><i></i><i></i><b></b><span></span></div>
-      <div class="flower f3"><i></i><i></i><i></i><i></i><i></i><b></b><span></span></div>
-      <div class="flower f4"><i></i><i></i><i></i><i></i><i></i><b></b><span></span></div>
-      <div class="flower f5"><i></i><i></i><i></i><i></i><i></i><b></b><span></span></div>
-      <div class="flower f6"><i></i><i></i><i></i><i></i><i></i><b></b><span></span></div>
-      <div class="flower f7"><i></i><i></i><i></i><i></i><i></i><b></b><span></span></div>
+      <div class="bouquet-wrap">
+        <div class="flower rose f1"><i></i><i></i><i></i><i></i><i></i><b></b><span></span></div>
+        <div class="flower peach f2"><i></i><i></i><i></i><i></i><i></i><b></b><span></span></div>
+        <div class="flower white f3"><i></i><i></i><i></i><i></i><i></i><b></b><span></span></div>
+        <div class="flower rose f4"><i></i><i></i><i></i><i></i><i></i><b></b><span></span></div>
+        <div class="flower lavender f5"><i></i><i></i><i></i><i></i><i></i><b></b><span></span></div>
+        <div class="flower lavender f6"><i></i><i></i><i></i><i></i><i></i><b></b><span></span></div>
+        <div class="flower peach f7"><i></i><i></i><i></i><i></i><i></i><b></b><span></span></div>
+        <div class="flower rose f8"><i></i><i></i><i></i><i></i><i></i><b></b><span></span></div>
+        <div class="flower white f9"><i></i><i></i><i></i><i></i><i></i><b></b><span></span></div>
+      </div>
     </div>
     <div class="petal p1"></div><div class="petal p2"></div><div class="petal p3"></div>
     <div class="petal p4"></div><div class="petal p5"></div><div class="petal p6"></div>
@@ -105,7 +118,7 @@ button.primary{background:linear-gradient(120deg,#b85d83,#875b91);border:0;box-s
 
   <div class="actions">
     <button class="primary" id="wishBtn">A little birthday note ✨</button>
-    <button id="soundBtn" aria-pressed="false">♪ Gentle music: off</button>
+    <button id="soundBtn" aria-pressed="false">♪ Birthday music: off</button>
   </div>
 
   <section class="note" id="note" aria-hidden="true">
@@ -125,13 +138,13 @@ button.primary{background:linear-gradient(120deg,#b85d83,#875b91);border:0;box-s
   const note=document.getElementById('note'),wish=document.getElementById('wishBtn');
   wish.addEventListener('click',()=>{const open=note.classList.toggle('open');note.setAttribute('aria-hidden',String(!open));wish.textContent=open?'Close the note':'A little birthday note ✨';if(open)note.scrollIntoView({behavior:'smooth',block:'nearest'});});
 
-  // A soft, original three-note ambient motif. Audio starts only after the visitor taps the sound button.
+  // A brighter, original birthday motif. Audio starts only after the visitor taps the sound button.
   let audioCtx=null,oscillators=[],timer=null,playing=false,step=0;
-  const notes=[261.63,329.63,392.00,329.63,293.66,349.23,440.00,349.23];
+  const notes=[523.25,659.25,783.99,659.25,587.33,698.46,880.00,783.99,659.25,587.33,523.25,392.00];
   function tone(freq,when,duration){const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type='sine';osc.frequency.value=freq;gain.gain.setValueAtTime(0,when);gain.gain.linearRampToValueAtTime(.035,when+.18);gain.gain.exponentialRampToValueAtTime(.001,when+duration);osc.connect(gain);gain.connect(audioCtx.destination);osc.start(when);osc.stop(when+duration+.03);}
-  function schedule(){if(!playing)return;const now=audioCtx.currentTime;tone(notes[step%notes.length],now,1.15);if(step%4===0)tone(notes[(step+2)%notes.length]/2,now,1.6);step++;timer=setTimeout(schedule,850);}
+  function schedule(){if(!playing)return;const now=audioCtx.currentTime;tone(notes[step%notes.length],now,1.15);if(step%3===0){tone(notes[(step+2)%notes.length]/2,now,1.6);tone(notes[(step+4)%notes.length]/2,now+.08,1.45);}step++;timer=setTimeout(schedule,720);}
   const sound=document.getElementById('soundBtn');
-  sound.addEventListener('click',async()=>{if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')await audioCtx.resume();playing=!playing;sound.setAttribute('aria-pressed',String(playing));sound.textContent=playing?'♪ Gentle music: on':'♪ Gentle music: off';if(playing)schedule();else clearTimeout(timer);});
+  sound.addEventListener('click',async()=>{if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')await audioCtx.resume();playing=!playing;sound.setAttribute('aria-pressed',String(playing));sound.textContent=playing?'♪ Birthday music: on':'♪ Birthday music: off';if(playing)schedule();else clearTimeout(timer);});
 })();
 </script>
 </body>
