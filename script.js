@@ -1,120 +1,111 @@
 // ===== EDIT HERE =====
-const PHOTOS = ["poto/poto1.jpg","poto/poto2.jpg","poto/poto3.jpg","poto/poto4.jpg","poto/poto5.jpg"];
-const SONGS = ["music/song1.mp3","music/song2.mp3","music/song3.mp3"];
-const START  = "2025-05-28";   // date the counter starts from
-const WORD   = "Gargee";       // letters used to draw the tulips
+const PHOTOS = [1,2,3,4,5].map(n => `poto/poto${n}.jpg`);
+const SONGS = [   // change each title and cover picture as you like
+  {title:"Song one",   file:"music/song1.mp3", cover:"poto/poto1.jpg"},
+  {title:"Song two",   file:"music/song2.mp3", cover:"poto/poto2.jpg"},
+  {title:"Song three", file:"music/song3.mp3", cover:"poto/poto3.jpg"}
+];
+const START = "2025-05-28";
 // =====================
 const $ = id => document.getElementById(id);
 const rnd = (a,b) => a + Math.random()*(b-a);
+const add = (parent, tag, cls) => { const e = document.createElement(tag); if (cls) e.className = cls; parent.append(e); return e; };
 
-// Photo booth: a photo that is missing is simply skipped
-const spots = [[3,8,-9],[78,12,8],[5,58,6],[76,62,-7],[42,36,3]];
+// Photo booth
+const spots = [[3,8,-9],[72,12,8],[5,58,6],[70,62,-7],[38,36,3]];
 PHOTOS.forEach((src,i) => {
-  const [x,y,r] = spots[i % spots.length], d = document.createElement('div');
-  d.className = 'photo';
+  const [x,y,r] = spots[i], d = add($('booth'),'div','photo');
   d.style.cssText = `left:${x}%;top:${y}%;rotate:${r}deg;animation-delay:${i*3}s`;
-  const img = new Image(); img.alt = ''; img.onerror = () => d.remove(); img.src = src;
-  d.append(img); $('booth').append(d);
+  const img = add(d,'img'); img.alt = ''; img.onerror = () => d.remove(); img.src = src;
 });
 
-// Music playlist
-const player = $('player');
-let current = 0;
-function play(i){
-  current = i; player.src = SONGS[i]; player.play().catch(()=>{});
-  document.querySelectorAll('#songs button').forEach((b,n)=>b.classList.toggle('on',n===i));
+// Heart tree
+const c = $('tree'), g = c.getContext('2d'), dpr = devicePixelRatio || 1;
+const W = c.clientWidth, H = c.clientHeight;
+c.width = W*dpr; c.height = H*dpr; g.scale(dpr,dpr);
+const cx = W/2, cy = 145, R = Math.min(W*.37, 130);
+function heart(x,y,s,col){
+  g.fillStyle = col; g.beginPath(); g.moveTo(x,y+s);
+  g.bezierCurveTo(x-s*1.8,y-s*.2,x-s*.7,y-s*1.5,x,y-s*.4);
+  g.bezierCurveTo(x+s*.7,y-s*1.5,x+s*1.8,y-s*.2,x,y+s); g.fill();
 }
-SONGS.forEach((s,i) => {
-  const li = document.createElement('li'), b = document.createElement('button');
-  b.textContent = 'Play song ' + (i+1); b.onclick = () => play(i);
-  li.append(b); $('songs').append(li);
-});
-player.src = SONGS[0];
-player.onended = () => play((current+1) % SONGS.length);
+heart(cx, H/2, 36, '#e0527a');
+function limb(x1,y1,qx,qy,x2,y2,w){
+  g.strokeStyle = '#b98c79'; g.lineCap = 'round'; g.lineWidth = w;
+  g.beginPath(); g.moveTo(x1,y1); g.quadraticCurveTo(qx,qy,x2,y2); g.stroke();
+}
+// evenly spread points inside a true heart shape
+const leaves = [];
+while (leaves.length < 650){
+  const x = rnd(-1.2,1.2), y = rnd(-1.1,1.3);
+  if ((x*x+y*y-1)**3 - x*x*y**3 < 0) leaves.push([cx+x*R, cy-y*R]);
+}
+c.addEventListener('click', () => {
+  g.clearRect(0,0,W,H);
+  limb(cx,H-4, cx-10,H-70, cx,cy+R*.7, 18);
+  [[-.7,-.4],[.7,-.4],[-.45,.15],[.45,.15],[0,-.55]].forEach(([x,y]) =>
+    limb(cx,cy+R*.75, cx+x*R*.2,cy+y*R*.3, cx+x*R,cy+y*R, 7));
+  let n = 0;
+  (function bloom(){
+    leaves.slice(n, n+=6).forEach(([x,y]) => heart(x,y,rnd(5,9),`hsl(${rnd(335,362)} 78% ${rnd(58,76)}%)`));
+    if (n < leaves.length) requestAnimationFrame(bloom);
+  })();
+  ["Hey you 💞","Happy Birthday 🎈","May God bless you 🍀","And give you lots of happiness 💕",
+   "Just saying... you're pretty awesome ❤️","Sending good vibes and maybe a wink 😏","Hope you have a great day today ❤️😘"]
+   .forEach((w,i) => setTimeout(() => add($('lines'),'div').textContent = w, 1200+i*1000));
+  load(0); player.play().catch(()=>{});
+}, {once:true});
 
-// Birthday note
+// Tulips
+const garden = $('garden'), colours = [['#ff9bb8','#d9466f'],['#ffd39a','#ee8f5a'],['#dcc0ff','#9a6fd0'],['#fff3f6','#f0a6c0']];
+const count = Math.floor(garden.clientWidth/40);
+for (let i=0;i<count;i++){
+  const t = add(garden,'div','tulip'), [a,b] = colours[i%4];
+  t.style.cssText = `left:${(i+.5)*100/count}%;--h:${rnd(90,200)}px;--d:${rnd(0,1.2)}s;--c1:${a};--c2:${b}`;
+  add(t,'b'); const head = add(t,'div','head'); for (let p=0;p<3;p++) add(head,'i');
+}
+new IntersectionObserver(e => { if (e[0].isIntersecting) garden.classList.add('grown'); }, {threshold:.4}).observe(garden);
+
+// Vinyl player
+const player = $('player'); let current = 0;
+function load(i){
+  current = (i+SONGS.length) % SONGS.length;
+  const s = SONGS[current];
+  player.src = s.file; $('cover').src = s.cover; $('title').textContent = s.title;
+  [...$('songs').children].forEach((b,n) => b.classList.toggle('on', n===current));
+}
+const start = i => { load(i); player.play().catch(()=>{}); };
+SONGS.forEach((s,i) => { const b = add($('songs'),'button'); b.textContent = s.title; b.onclick = () => start(i); });
+load(0);
+$('play').onclick = () => player.paused ? player.play() : player.pause();
+$('prev').onclick = () => start(current-1);
+$('next').onclick = () => start(current+1);
+player.onended = () => start(current+1);
+const state = () => {
+  $('music').classList.toggle('playing', !player.paused);
+  $('play').textContent = player.paused ? '▶︎' : '❚❚';
+  $('play').ariaLabel = player.paused ? 'Play' : 'Pause';
+};
+player.onplay = player.onpause = state;
+player.ontimeupdate = () => $('seek').value = player.currentTime/player.duration*100 || 0;
+$('seek').oninput = () => { if (player.duration) player.currentTime = $('seek').value/100*player.duration; };
+
+// Petals fall where you tap in the music section
+$('music').addEventListener('pointerdown', e => {
+  for (let i=0;i<9;i++){
+    const p = add(document.body,'span','petal');
+    p.style.left = e.clientX+'px'; p.style.top = e.clientY+'px';
+    p.animate([{transform:'none',opacity:1},
+      {transform:`translate(${rnd(-90,90)}px,${rnd(160,340)}px) rotate(${rnd(-360,360)}deg)`,opacity:0}],
+      {duration:rnd(1400,2600),easing:'ease-in'}).onfinish = () => p.remove();
+  }
+});
+
 $('noteBtn').onclick = () => {
   $('note').hidden = !$('note').hidden;
   $('noteBtn').textContent = $('note').hidden ? 'Open your birthday note' : 'Close your birthday note';
 };
-
-// Counter
 setInterval(() => {
   const s = Math.max(0, Math.floor((Date.now() - new Date(START+'T00:00'))/1000));
   $('clock').textContent = `${s/86400|0} days ${s/3600%24|0} hours ${s/60%60|0} minutes ${s%60} seconds`;
 }, 1000);
-
-function setup(c){
-  const d = devicePixelRatio || 1, W = c.clientWidth, H = c.clientHeight, g = c.getContext('2d');
-  c.width = W*d; c.height = H*d; g.setTransform(d,0,0,d,0,0);
-  return {g,W,H};
-}
-
-// Heart tree
-const wishes = ["Hey you 💞","Happy Birthday 🎈","May God bless you 🍀","And give you lots of happiness 💕",
-  "Just saying... you're pretty awesome ❤️","Sending good vibes and maybe a wink 😏","Hope you have a great day today ❤️😘"];
-let T = setup($('tree')), grown = 0;
-function heart(x,y,s,col){
-  const g = T.g; g.fillStyle = col; g.beginPath(); g.moveTo(x,y+s);
-  g.bezierCurveTo(x-s*1.8,y-s*.2,x-s*.7,y-s*1.5,x,y-s*.4);
-  g.bezierCurveTo(x+s*.7,y-s*1.5,x+s*1.8,y-s*.2,x,y+s); g.fill();
-}
-heart(T.W/2, T.H/2, 34, '#d9466f');
-function branch(x,y,a,len,w){
-  const g = T.g, x2 = x+Math.cos(a)*len, y2 = y+Math.sin(a)*len;
-  g.strokeStyle = '#b98c79'; g.lineWidth = w; g.lineCap = 'round';
-  g.beginPath(); g.moveTo(x,y); g.lineTo(x2,y2); g.stroke();
-  if (w > 2){ branch(x2,y2,a-rnd(.3,.6),len*.75,w*.65); branch(x2,y2,a+rnd(.3,.6),len*.75,w*.65); }
-}
-function bloom(){
-  // random point inside a heart-shaped crown
-  const t = rnd(0,6.283), k = Math.sqrt(Math.random()), s = Math.min(T.W/38, 10);
-  const x = T.W/2 + 16*Math.sin(t)**3*s*k;
-  const y = 165 - (13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))*s*k*.95;
-  heart(x, y, rnd(4,9), `hsl(${rnd(330,365)} 80% ${rnd(55,78)}%)`);
-  if (++grown < 600) requestAnimationFrame(() => { bloom(); });
-}
-$('tree').addEventListener('click', () => {
-  T.g.clearRect(0,0,T.W,T.H);
-  branch(T.W/2, T.H-5, -Math.PI/2, 110, 16);
-  for (let i=0;i<3;i++) bloom();
-  wishes.forEach((w,i) => setTimeout(() => {
-    const d = document.createElement('div'); d.textContent = w; $('lines').append(d);
-  }, 1500 + i*1100));
-  play(0);
-}, {once:true});
-
-// Tulip field
-let F, tulips, t0;
-function reset(){
-  F = setup($('field'));
-  const n = Math.floor(F.W/24);
-  tulips = Array.from({length:n},(_,i)=>({x:(i+rnd(.2,.8))*F.W/n, h:rnd(.2,.55)*F.H,
-    s:rnd(.7,1.3), delay:rnd(0,3), hue:[342,30,285,330][i%4]}));
-  t0 = performance.now();
-}
-function ch(i,x,y,col){ F.g.fillStyle = col; F.g.fillText(WORD[Math.abs(i)%WORD.length],x,y); }
-function draw(now){
-  const {g,W,H} = F, t = (now-t0)/1000, R = 42, mx = W*.72, my = 90;
-  g.clearRect(0,0,W,H); g.textAlign = 'center'; g.font = 'bold 9px monospace';
-  for(let y=-R,i=0;y<=R;y+=8) for(let x=-R;x<=R;x+=7,i++)
-    if(x*x+y*y<R*R && (x-R*.45)**2+(y+R*.2)**2>R*R*.7) ch(i,mx+x,my+y,'#f6efc9');
-  for(const f of tulips){
-    const k = Math.min(1,Math.max(0,(t-f.delay)/4)); if(!k) continue;
-    const top = H-f.h*k, sway = Math.sin(t*1.2+f.x*.03)*7*k;
-    g.font = `bold ${9*f.s}px monospace`;
-    for(let y=H,i=0;y>top;y-=8*f.s,i++){ const u=(H-y)/f.h; ch(i,f.x+sway*u*u,y,'#5fbf97'); }
-    const w = (5+9*k)*f.s, h = 26*f.s*k;
-    for(let r=0;r<h;r+=6*f.s){
-      const v = r/h, half = w*Math.sin(Math.PI*(.2+.55*v));
-      for(let x=-half,i=0;x<=half;x+=5*f.s,i++){
-        if(v>.7 && Math.abs(Math.abs(x)-half*.5)<3*f.s) continue;
-        ch(i+(r|0), f.x+sway+x, top-r, `hsl(${f.hue} 85% ${60+v*20}%)`);
-      }
-    }
-  }
-  requestAnimationFrame(draw);
-}
-$('field').onclick = reset;
-addEventListener('resize', reset);
-reset(); requestAnimationFrame(draw);

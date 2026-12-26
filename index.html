@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Happy Birthday, Gargee</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <div id="booth" aria-hidden="true"></div>
@@ -12,22 +12,30 @@
   <section>
     <h1>Happy Birthday,<br>Gargee</h1>
     <p>May your day be as lovely as your presence.</p>
-    <canvas id="tree" aria-label="Tap the heart to grow a tree of hearts"></canvas>
+    <canvas id="tree" aria-label="Tap to grow a tree of hearts"></canvas>
     <p>Tap the heart</p>
     <div id="lines"></div>
     <p id="clock"></p>
   </section>
   <section>
-    <canvas id="field" aria-label="Tulips made of letters under a moon"></canvas>
-    <button id="noteBtn">Open your birthday note</button>
+    <div id="garden" aria-label="Tulips under a moon"><i class="moon"></i></div>
+    <button class="pill" id="noteBtn">Open your birthday note</button>
     <p id="note" hidden>Some people make the world feel a little brighter simply by being in it. I hope today reminds you how appreciated you are. May the year ahead be kind to you, bring you reasons to laugh, and leave you with memories worth keeping.<br><br>With warm wishes ♡</p>
   </section>
-  <section>
+  <section id="music">
     <h2>Birthday music</h2>
-    <audio id="player" controls></audio>
-    <ol id="songs"></ol>
+    <div class="deck"><div id="disc"><img id="cover" alt="Song cover"></div><div class="arm"></div></div>
+    <h3 id="title"></h3>
+    <input id="seek" type="range" min="0" max="100" value="0" aria-label="Song position">
+    <div class="controls">
+      <button id="prev" aria-label="Previous song">⏮︎</button>
+      <button id="play" aria-label="Play">▶︎</button>
+      <button id="next" aria-label="Next song">⏭︎</button>
+    </div>
+    <div id="songs"></div>
   </section>
 </main>
-<script src="script.js"></script>
+<audio id="player"></audio>
+<script src="script.js?v=2"></script>
 </body>
 </html>
