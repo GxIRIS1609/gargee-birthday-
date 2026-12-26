@@ -1,11 +1,11 @@
 // ===== EDIT HERE =====
 const PHOTOS = [1,2,3,4,5].map(n => `poto/poto${n}.jpg`);
 const SONGS = [   // change each title and cover picture as you like
-  {title:"Song one",   file:"music/song1.mp3", cover:"poto/1.jpg"},
-  {title:"Song two",   file:"music/song2.mp3", cover:"poto/2.jpg"},
-  {title:"Song three", file:"music/song3.mp3", cover:"poto/3.jpg"}
+  {title:"Gulnava",   file:"music/song1.mp3", cover:"poto/1.jpg"},
+  {title:"Mai Dur Hu Toh Kya Hua?",   file:"music/song2.mp3", cover:"poto/2.jpg"},
+  {title:"Irrady", file:"music/song3.mp3", cover:"poto/3.jpg"}
 ];
-const START = "2025-05-28";
+const START = "2005-09-16";
 // =====================
 const $ = id => document.getElementById(id);
 const rnd = (a,b) => a + Math.random()*(b-a);
@@ -23,7 +23,7 @@ PHOTOS.forEach((src,i) => {
 const c = $('tree'), g = c.getContext('2d'), dpr = devicePixelRatio || 1;
 const W = c.clientWidth, H = c.clientHeight;
 c.width = W*dpr; c.height = H*dpr; g.scale(dpr,dpr);
-const cx = W/2, cy = 145, R = Math.min(W*.37, 130);
+const cx = W/2, cy = 160, R = Math.min(W*.37, 115);
 function heart(x,y,s,col){
   g.fillStyle = col; g.beginPath(); g.moveTo(x,y+s);
   g.bezierCurveTo(x-s*1.8,y-s*.2,x-s*.7,y-s*1.5,x,y-s*.4);
@@ -58,7 +58,7 @@ c.addEventListener('click', () => {
 
 // Tulips
 const garden = $('garden'), colours = [['#ff9bb8','#d9466f'],['#ffd39a','#ee8f5a'],['#dcc0ff','#9a6fd0'],['#fff3f6','#f0a6c0']];
-const count = Math.floor(garden.clientWidth/40);
+const count = Math.floor(garden.clientWidth/22);
 for (let i=0;i<count;i++){
   const t = add(garden,'div','tulip'), [a,b] = colours[i%4];
   t.style.cssText = `left:${(i+.5)*100/count}%;--h:${rnd(90,200)}px;--d:${rnd(0,1.2)}s;--c1:${a};--c2:${b}`;
@@ -134,3 +134,33 @@ disc.onpointercancel = () => drag = null;
 // put the photo wall after the wishes
 document.querySelector('main section').after($('booth'));
 $('booth').removeAttribute('aria-hidden');
+
+;{
+  const font = add(document.head,'link');
+  font.rel = 'stylesheet';
+  font.href = 'https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap';
+  document.querySelector('h1').innerHTML = '<span>Happy Birthday,</span><span>Gargee</span>';
+
+  const hint = [...document.querySelectorAll('body *')].find(e => e.textContent.trim() === 'Tap the heart');
+  c.addEventListener('click', () => hint?.remove(), {once:true});
+
+  const roam = el => {
+    const spot = () => `translate(${rnd(0,innerWidth-30)}px,${rnd(0,innerHeight-30)}px)`;
+    let from = spot();
+    (function move(){
+      const to = spot();
+      el.animate([{transform:from},{transform:to}], {duration:rnd(5000,11000), easing:'ease-in-out', fill:'forwards'}).onfinish = move;
+      from = to;
+    })();
+  };
+  for (let i=0;i<25;i++){
+    const f = add(document.body,'span','fly');
+    roam(f);
+    f.animate([{opacity:.2},{opacity:1}], {duration:rnd(700,1800), iterations:Infinity, direction:'alternate'});
+  }
+  for (let i=0;i<6;i++){
+    const b = add(document.body,'span','bfly');
+    add(b,'i').textContent = '🦋';
+    roam(b);
+  }
+}
