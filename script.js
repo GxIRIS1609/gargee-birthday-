@@ -1,9 +1,9 @@
 // ===== EDIT HERE =====
 const PHOTOS = [1,2,3,4,5].map(n => `poto/poto${n}.jpg`);
 const SONGS = [   // change each title and cover picture as you like
-  {title:"Song one",   file:"music/song1.mp3", cover:"poto/poto1.jpg"},
-  {title:"Song two",   file:"music/song2.mp3", cover:"poto/poto2.jpg"},
-  {title:"Song three", file:"music/song3.mp3", cover:"poto/poto3.jpg"}
+  {title:"Song one",   file:"music/song1.mp3", cover:"poto/1.jpg"},
+  {title:"Song two",   file:"music/song2.mp3", cover:"poto/2.jpg"},
+  {title:"Song three", file:"music/song3.mp3", cover:"poto/3.jpg"}
 ];
 const START = "2025-05-28";
 // =====================
