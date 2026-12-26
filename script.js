@@ -130,3 +130,7 @@ disc.onpointercancel = () => drag = null;
   document.querySelector('.arm').style.rotate = (player.paused && !t ? -6 : 18 + done*20) + 'deg';
   requestAnimationFrame(spin);
 })();
+
+// put the photo wall after the wishes
+document.querySelector('main section').after($('booth'));
+$('booth').removeAttribute('aria-hidden');
